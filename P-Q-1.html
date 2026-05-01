@@ -1,0 +1,56 @@
+<!-- 
+ 
+Practical Assignment:
+
+Q 1. Build a basic Express.js application with at least three routes (e.g., GET, POST, DELETE) and demonstrate how to handle request parameters and query strings.
+
+
+-> 
+
+==> GET Route (Fetching Data) :- 
+
+- The GET method is used to retrieve data from the server.
+- In Express, query parameters can be accessed using req.query
+
+==> POST Route (Creating Data) :-
+
+- The POST method is used to send data to the server.
+- The data sent by the client is accessed using req.body.
+
+==> DELETE Route (Deleting Data) :-
+
+- The DELETE method is used to remove data from the server.
+- The ID of the resource to be deleted can be accessed using req.params.
+
+
+```
+const express = require('express');
+const app = express();
+
+// Middleware to parse JSON bodies
+app.use(express.json());
+
+// GET Route
+app.get('/users', (req, res) => {
+    const { name } = req.query; // Accessing query parameters
+    res.send(`Fetching users with name: ${name}`);
+}); 
+
+// POST Route
+app.post('/users', (req, res) => {
+    const { name, age } = req.body; // Accessing request body
+    res.send(`Creating user with name: ${name} and age: ${age}`);
+});
+
+// DELETE Route
+app.delete('/users/:id', (req, res) => {
+    const { id } = req.params; // Accessing route parameters
+    res.send(`Deleting user with ID: ${id}`);
+}); 
+
+app.listen(3000, () => {
+    console.log('Server is running on port 3000');
+});
+
+```
+-->
